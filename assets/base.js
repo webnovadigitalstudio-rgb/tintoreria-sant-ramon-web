@@ -65,9 +65,11 @@
   var fotos = [].slice.call(d.querySelectorAll('a[data-lightbox]'));
   if (fotos.length) {
     var lb = d.createElement('div'); lb.className = 'lb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true');
-    lb.innerHTML = '<img alt=""><button class="x" aria-label="' + T.close + '">✕</button><button class="pv" aria-label="' + T.prev + '">‹</button><button class="nx" aria-label="' + T.next + '">›</button><div class="c"></div>';
+    lb.innerHTML = '<button class="x" aria-label="' + T.close + '">✕</button><button class="pv" aria-label="' + T.prev + '">‹</button><button class="nx" aria-label="' + T.next + '">›</button><div class="c"></div>';
+    var img = d.createElement('img');
+    lb.insertBefore(img, lb.firstChild);
     d.body.appendChild(lb);
-    var img = lb.querySelector('img'), cap = lb.querySelector('.c'), k = 0, x0 = null, last = null;
+    var cap = lb.querySelector('.c'), k = 0, x0 = null, last = null;
     var mostra = function (i) { k = (i + fotos.length) % fotos.length; img.src = fotos[k].href; img.alt = fotos[k].querySelector('img') ? fotos[k].querySelector('img').alt : ''; cap.textContent = (k + 1) + ' / ' + fotos.length; };
     var tanca = function () { lb.classList.remove('on'); if (last) last.focus(); };
     fotos.forEach(function (a, i) { a.addEventListener('click', function (e) { e.preventDefault(); last = a; mostra(i); lb.classList.add('on'); lb.querySelector('.x').focus(); }); });
