@@ -1,0 +1,120 @@
+/* Base comuna de les webs de Les Corts. Cada web hi posa a sobre el seu tema (variables + seccions pròpies). */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:80px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--font-body);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit}
+h1,h2,h3,h4{font-family:var(--font-display);line-height:1.08;margin:0 0 .5em;font-weight:var(--display-weight,700);letter-spacing:var(--display-track,-.01em)}
+p{margin:0 0 1em}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{width:min(1160px,100% - 32px);margin-inline:auto}
+.wrap>*{min-width:0}
+h1,h2{overflow-wrap:break-word}
+.narrow{width:min(760px,100% - 32px);margin-inline:auto}
+section{padding:clamp(64px,9vw,120px) 0}
+.eyebrow{display:inline-block;font:600 .78rem/1 var(--font-body);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.lead{font-size:clamp(1.05rem,1.6vw,1.25rem);color:var(--muted);max-width:60ch}
+.muted{color:var(--muted)}
+.small{font-size:.88rem}
+
+/* Capçalera */
+.top{position:sticky;top:0;z-index:50;background:var(--head-bg,var(--bg));border-bottom:1px solid var(--line);backdrop-filter:saturate(1.2) blur(10px)}
+.top .wrap{display:flex;align-items:center;gap:20px;min-height:68px}
+.brand{font-family:var(--font-display);font-weight:var(--display-weight,700);font-size:1.25rem;text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto;line-height:1}
+.brand img{height:40px;width:auto}
+.nav{display:flex;gap:22px;align-items:center}
+.nav a{text-decoration:none;font-weight:500;font-size:.95rem;opacity:.85}
+.nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.lang{flex:none;display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;font-size:.8rem;font-weight:700;letter-spacing:.06em}
+.lang a,.lang span{padding:6px 10px;text-decoration:none;line-height:1}
+.lang span{background:var(--ink);color:var(--bg)}
+.burger{display:none;background:none;border:0;padding:10px;margin-right:-10px;cursor:pointer}
+.burger span{display:block;width:22px;height:2px;background:currentColor;margin:5px 0;transition:transform .25s}
+@media (max-width:860px){
+  .burger{display:block}
+  .nav{position:fixed;inset:68px 0 auto 0;flex-direction:column;align-items:stretch;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 16px 18px;transform:translateY(-120%);transition:transform .3s;z-index:-1;box-shadow:0 20px 40px rgba(0,0,0,.12)}
+  .nav a{padding:14px 4px;border-bottom:1px solid var(--line);font-size:1.05rem}
+  .top.open .nav{transform:none}
+  .top.open .burger span:first-child{transform:translateY(7px) rotate(45deg)}
+  .top.open .burger span:nth-child(2){opacity:0}
+  .top.open .burger span:last-child{transform:translateY(-7px) rotate(-45deg)}
+}
+
+/* Botons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:var(--btn-radius,999px);font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s,background .2s,color .2s;font-size:1rem;line-height:1.1}
+.btn:active{transform:scale(.97)}
+.btn-main{background:var(--accent);color:var(--accent-ink)}
+.btn-main:hover{filter:brightness(1.07)}
+.btn-line{border-color:currentColor;background:transparent}
+.btn-line:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn svg{width:20px;height:20px;flex:none}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+
+/* Horari */
+.hours{border-top:1px solid var(--line)}
+.hours .row{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}
+.hours .row.today{font-weight:700}
+.hours .row .d{flex:none}
+.hours .row .h{text-align:right}
+.open-now{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.92rem;margin-bottom:12px;min-height:1.5em}
+.open-now::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--muted)}
+.open-now.is-open::before{background:#1fa463;box-shadow:0 0 0 4px rgba(31,164,99,.18)}
+.open-now.is-closed::before{background:#d0473b}
+
+/* Mapa */
+.map{border:0;width:100%;aspect-ratio:4/3;border-radius:var(--radius,14px);background:var(--surface);filter:var(--map-filter,none)}
+
+/* Carta amb punts */
+.menu-list{list-style:none;margin:0;padding:0}
+.menu-list li{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.menu-list .n{font-weight:600}
+.menu-list .p{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.menu-list .x{grid-column:1/-1;color:var(--muted);font-size:.92rem;line-height:1.45}
+
+/* Pestanyes */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:24px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;border:1.5px solid var(--line);background:transparent;border-radius:999px;padding:10px 18px;font-weight:600;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+[data-panel][hidden]{display:none}
+
+/* Galeria + visor */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(10,10,10,.94);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s}
+.lb.on{opacity:1;pointer-events:auto}
+.lb img{max-width:min(92vw,1100px);max-height:86vh;width:auto;border-radius:6px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.lb button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;width:52px;height:52px;border-radius:50%;cursor:pointer;font-size:24px;display:grid;place-items:center}
+.lb button:hover{background:rgba(255,255,255,.25)}
+.lb .x{top:16px;right:16px}.lb .pv{left:16px;top:50%;transform:translateY(-50%)}.lb .nx{right:16px;top:50%;transform:translateY(-50%)}
+.lb .c{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#ddd;font-size:.9rem}
+
+/* Barra d'acció fixa al mòbil */
+.dock{display:none}
+@media (max-width:760px){
+  body{padding-bottom:76px}
+  .dock{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:var(--dock-bg,var(--bg));border-top:1px solid var(--line);box-shadow:0 -10px 30px rgba(0,0,0,.08)}
+  .dock .btn{flex:1;min-height:48px;padding:0 12px;font-size:.95rem}
+}
+
+/* Formularis */
+.form{display:grid;gap:14px}
+.form label{display:grid;gap:6px;font-weight:600;font-size:.92rem}
+.form input,.form select,.form textarea{font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);width:100%}
+.form textarea{min-height:96px;resize:vertical}
+.form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--accent)}
+.form .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:520px){.form .two{grid-template-columns:1fr}}
+
+/* Peu */
+.foot{padding:48px 0 40px;border-top:1px solid var(--line);font-size:.92rem}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:flex-start}
+.foot a{text-underline-offset:3px}
+.credit{opacity:.7;font-size:.82rem}
+
+/* Aparicions suaus */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+.no-js .reveal{opacity:1;transform:none}
