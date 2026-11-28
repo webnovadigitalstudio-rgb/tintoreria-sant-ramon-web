@@ -8,6 +8,7 @@ Av. de Sant Ramon Nonat, 20, 08028. Tel. 93 269 25 57 (Google Maps); al Gremi su
 ## D'on surt cada cosa
 - Gremi: gtib.es/agremiados/160
 - Google Maps: telèfon i horari de dissabte (9:00–13:30)
+- Transport (metro, bus i Bicing): parades d'OpenStreetMap; els minuts a peu són aproximats (80 m per minut)
 
 No s'ha inventat res: ni preus, ni horaris, ni opinions. El que falta surt a la web com a espai pendent o amb un enllaç per trucar.
 
@@ -18,6 +19,7 @@ No s'ha inventat res: ni preus, ni horaris, ni opinions. El que falta surt a la 
 - [ ] Confirmar la llista de peces que treballen (camises, abrics, edredons, cortines…)
 - [ ] Fotos de la botiga (ara la web va sense fotos, amb il·lustració)
 - [ ] Avís legal i privacitat
+- [ ] La guia de símbols de l'etiqueta, els consells i el calendari per temporades són informació general: revisar-los amb la tintoreria
 
 ## Com editar-la
 - El text és a `src/pagina.html`, amb les dues llengües juntes: `[[text en català||texto en castellano]]`.

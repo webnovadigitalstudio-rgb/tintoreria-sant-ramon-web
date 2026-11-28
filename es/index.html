@@ -21,7 +21,7 @@ h1,h2{font-weight:400}
 .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,5vw,60px);align-items:center}
 @media (max-width:900px){.hero .wrap{grid-template-columns:1fr}}
 .hero h1{font-size:clamp(3rem,7.6vw,6.2rem);line-height:.95;margin-bottom:22px}
-.hero h1 i{color:#2f6fd0}
+.hero h1 i{color:#2559ad}
 .badges{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px}
 .badges span{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:600;font-size:.9rem}
 .btn-main{background:var(--ink)}
@@ -32,10 +32,6 @@ h1,h2{font-weight:400}
 .swing{transform-origin:210px 40px;animation:swing 5s ease-in-out infinite}
 @keyframes swing{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}
 @media (prefers-reduced-motion:reduce){.swing{animation:none}}
-/* Tiquet */
-.ticket{background:var(--tag);color:var(--ink);border-radius:10px;padding:18px 20px 18px 34px;position:relative;font-weight:700;box-shadow:0 14px 30px -18px rgba(16,38,74,.6)}
-.ticket::before{content:"";position:absolute;left:12px;top:50%;width:10px;height:10px;border-radius:50%;background:var(--bg);transform:translateY(-50%);box-shadow:inset 0 0 0 2px rgba(16,38,74,.25)}
-.ticket .no{font-family:var(--font-display);font-weight:400;font-size:2.3rem;line-height:1}
 /* Passos */
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px;counter-reset:s}
 @media (max-width:860px){.steps{grid-template-columns:1fr}}
@@ -76,6 +72,25 @@ h2{font-size:clamp(2.4rem,5.4vw,4rem)}
 .guild{display:flex;gap:16px;align-items:center;background:var(--sky);border-radius:var(--radius);padding:20px 24px;margin-top:16px}
 .guild svg{width:44px;height:44px;flex:none}
 .foot{background:#0b1b36;color:#b9c7de;border:0}
+.labels{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:32px}
+@media (max-width:900px){.labels{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.labels{grid-template-columns:1fr}}
+.lbl{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;gap:16px;align-items:flex-start}
+.lbl svg{width:54px;height:54px;flex:none;color:var(--ink)}
+.lbl h3{font-family:var(--font-body);font-weight:800;font-size:1.05rem;margin-bottom:4px}
+.lbl p{margin:0;color:var(--muted);font-size:.95rem}
+.tips{display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px;margin-top:28px;counter-reset:t}
+@media (max-width:760px){.tips{grid-template-columns:1fr}}
+.tip{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.tip::before{counter-increment:t;content:counter(t);font-family:var(--font-display);font-size:2.2rem;line-height:1;color:#2559ad;min-width:28px}
+.tip b{display:block;margin-bottom:2px}
+.tip span{color:var(--muted)}
+.seasons{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+@media (max-width:900px){.seasons{grid-template-columns:1fr 1fr}}
+.season{border-radius:var(--radius);padding:22px;background:var(--sky)}
+.season:nth-child(2){background:#fff3c4}.season:nth-child(3){background:#fde4d4}.season:nth-child(4){background:#e6ecf5}
+.season h3{font-family:var(--font-display);font-weight:400;font-size:1.8rem;margin-bottom:6px}
+.season p{margin:0;font-size:.95rem}
 </style>
 </head>
 <body>
@@ -96,7 +111,7 @@ h2{font-size:clamp(2.4rem,5.4vw,4rem)}
 <section class="hero">
   <div class="wrap">
     <div>
-      <span class="eyebrow" style="color:#2f6fd0">Av. de Sant Ramon Nonat, 20 · Les Corts</span>
+      <span class="eyebrow" style="color:#2559ad">Av. de Sant Ramon Nonat, 20 · Les Corts</span>
       <h1>Ropa limpia, <i>como nueva</i>, al lado de casa</h1>
       <p class="lead">La tintorería del barrio de Sant Ramon. Trae la camisa, el abrigo o el edredón y te lo devolvemos listo para usar.</p>
       <div class="badges">
@@ -133,7 +148,7 @@ h2{font-size:clamp(2.4rem,5.4vw,4rem)}
 
 <section id="com">
   <div class="wrap">
-    <span class="eyebrow" style="color:#2f6fd0">Sencillo</span>
+    <span class="eyebrow" style="color:#2559ad">Sencillo</span>
     <h2>Cómo funciona</h2>
     <div class="steps">
       <div class="step reveal"><h3>Trae la ropa</h3><p>Pasa por la tienda con las prendas. Si hay una mancha, cuéntanos qué es: nos ayuda a quitarla.</p></div>
@@ -176,7 +191,7 @@ h2{font-size:clamp(2.4rem,5.4vw,4rem)}
 
 <section id="horari">
   <div class="wrap">
-    <span class="eyebrow" style="color:#2f6fd0">Ven cuando quieras</span>
+    <span class="eyebrow" style="color:#2559ad">Ven cuando quieras</span>
     <h2>Horario y contacto</h2>
     <div class="info" style="margin-top:28px">
       <div class="card reveal">
@@ -199,6 +214,73 @@ h2{font-size:clamp(2.4rem,5.4vw,4rem)}
     <div class="guild reveal">
       <svg viewBox="0 0 44 44" fill="none" stroke="#10264a" stroke-width="2.4"><path d="M22 4l15 6v10c0 10-7 17-15 20C14 37 7 30 7 20V10z"/><path d="M15 22l5 5 9-10"/></svg>
       <p style="margin:0">Somos miembros del <b>Gremio de Tintoreros y Lavanderos de Barcelona</b>.</p>
+    </div>
+  </div>
+</section>
+
+<section id="etiquetes" style="background:#fff;border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow" style="color:#2559ad">Guía rápida</span><h2>¿Qué dice la etiqueta de tu ropa?</h2></div>
+      <p class="lead">Los símbolos de cuidado son iguales en toda Europa. Si dudas, tráela y la miramos por ti.</p>
+    </div>
+    <div class="labels">
+      <div class="lbl reveal"><svg viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M8 18c3-3 5 0 8 0s5-3 8 0 5 0 8 0 5-3 8 0 5 0 6 0"/><path d="M9 18l4 24h28l4-24"/><text x="27" y="36" text-anchor="middle" font-size="12" font-family="Manrope,Arial" font-weight="800" fill="currentColor" stroke="none">30</text></svg><div><h3>Lavado</h3><p>El número es la temperatura máxima del agua. Si hay una mano, solo a mano.</p></div></div>
+      <div class="lbl reveal"><svg viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M27 8 47 44H7z"/></svg><div><h3>Lejía</h3><p>Triángulo vacío: se puede blanquear. Si está tachado, nada de lejía.</p></div></div>
+      <div class="lbl reveal"><svg viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="8" y="8" width="38" height="38" rx="3"/><circle cx="27" cy="27" r="13"/><circle cx="27" cy="27" r="2" fill="currentColor"/></svg><div><h3>Secadora</h3><p>Un punto, temperatura baja; dos, normal. Tachado: mejor en el tendedero.</p></div></div>
+      <div class="lbl reveal"><svg viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M8 40h38c0-12-6-22-20-22H18"/><path d="M18 18v6"/><circle cx="22" cy="32" r="1.8" fill="currentColor"/><circle cx="30" cy="32" r="1.8" fill="currentColor"/></svg><div><h3>Plancha</h3><p>Un punto, 110 °C; dos, 150 °C; tres, 200 °C. Tachada: no se plancha.</p></div></div>
+      <div class="lbl reveal"><svg viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="27" cy="27" r="18"/><text x="27" y="33" text-anchor="middle" font-size="17" font-family="Manrope,Arial" font-weight="800" fill="currentColor" stroke="none">P</text></svg><div><h3>Limpieza en seco</h3><p>El círculo es para la tintorería. La letra (P, F o W) nos dice qué proceso hay que usar.</p></div></div>
+      <div class="lbl reveal"><svg viewBox="0 0 54 54" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="27" cy="27" r="18"/><path d="M12 12l30 30M42 12 12 42"/></svg><div><h3>Tachado con una cruz</h3><p>Cualquier símbolo tachado significa «no lo hagas». Es lo que más hay que respetar.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="consells">
+  <div class="wrap">
+    <span class="eyebrow" style="color:#2559ad">Del mostrador a casa</span>
+    <h2>Consejos para cuidar la ropa</h2>
+    <div class="tips">
+      <div class="tip reveal"><div><b>Trae la mancha cuanto antes</b><span>Cuantos más días pasan, más se agarra al tejido.</span></div></div>
+      <div class="tip reveal"><div><b>No planches una prenda manchada</b><span>El calor fija la mancha y luego cuesta mucho más quitarla.</span></div></div>
+      <div class="tip reveal"><div><b>Cuéntanos qué ha caído</b><span>Vino, aceite, maquillaje, tinta… cada mancha pide un tratamiento distinto.</span></div></div>
+      <div class="tip reveal"><div><b>Guarda los abrigos limpios</b><span>La suciedad que no se ve acaba en amarilleos y atrae a las polillas.</span></div></div>
+      <div class="tip reveal"><div><b>Quita la funda de plástico en casa</b><span>La ropa tiene que respirar en el armario; la funda es para el trayecto.</span></div></div>
+      <div class="tip reveal"><div><b>Vacía los bolsillos</b><span>Un bolígrafo olvidado puede manchar toda una prenda.</span></div></div>
+    </div>
+    <h3 style="font-family:var(--font-display);font-weight:400;font-size:clamp(1.8rem,3.6vw,2.6rem);margin-top:56px">La ropa de cada temporada</h3>
+    <div class="seasons">
+      <div class="season reveal"><h3>Primavera</h3><p>Abrigos, plumas y mantas limpios antes de guardarlos hasta el invierno.</p></div>
+      <div class="season reveal"><h3>Verano</h3><p>Vestidos de fiesta y de boda, y la ropa de lino que tanto se arruga.</p></div>
+      <div class="season reveal"><h3>Otoño</h3><p>Cortinas y fundas del sofá, y los abrigos que vuelven a salir del armario.</p></div>
+      <div class="season reveal"><h3>Invierno</h3><p>Edredones y nórdicos, y la ropa de las fiestas de Navidad.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="arribar" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow" style="color:#2559ad">Al lado del metro</span><h2>Cómo llegar</h2></div>
+      <p class="lead">Estamos en la avenida de Sant Ramon Nonat, 20, a dos minutos de la parada de Collblanc.</p>
+    </div>
+    <div class="transit" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr))">
+      <div class="tr reveal"><span class="ic">M</span><span class="t"><b>Collblanc</b><small><span class="ln l5">L5</span><span class="ln l9">L9 Sud</span></small></span><span class="min">≈ 2 min</span></div>
+      <div class="tr reveal"><span class="ic">BUS</span><span class="t"><b>Metro Collblanc</b><small><span class="ln b">157</span><span class="ln b">D20</span><span class="ln b">M12</span><span class="ln b">LH1</span><span class="ln b">L50</span><span class="ln b">L62</span></small></span><span class="min">≈ 2 min</span></div>
+      <div class="tr reveal"><span class="ic">BICI</span><span class="t"><b>Bicing 309</b><small>Sant Ramon Nonat, 26</small></span><span class="min">delante</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:0">
+  <div class="narrow">
+    <span class="eyebrow" style="color:#2559ad">Dudas</span>
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq" style="margin-top:22px">
+      <details><summary>¿Cómo sé cuánto me costará?</summary><div class="a"><p>Marca las prendas en el formulario de presupuesto y te enviamos el precio por correo. También puedes llamar al 93 269 25 57.</p></div></details>
+      <details><summary>¿Hay que pedir hora para traer la ropa?</summary><div class="a"><p>No. Pasa por la tienda cuando esté abierta y te hacemos el tique en el momento.</p></div></details>
+      <details><summary>¿Abrís los sábados?</summary><div class="a"><p>Sí, de 9:00 a 13:30.</p></div></details>
+      <details><summary>¿Limpiáis edredones y cortinas?</summary><div class="a"><p>Además de la ropa de cada día, trabajamos prendas de casa como edredones, mantas y cortinas. Si tienes dudas con alguna, pregúntanos.</p></div></details>
+      <details><summary>¿Qué significa que seáis del Gremio?</summary><div class="a"><p>Somos miembros del Gremio de Tintoreros y Lavanderos de Barcelona, la asociación que agrupa a los profesionales del sector en la ciudad.</p></div></details>
     </div>
   </div>
 </section>
